@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>@jv.dorian | Storymaker</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: #151519;
+      --txt: #f2f0eb;
+      --mut: #9c9aa3;
+      --ac: #ff5a36
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: auto;
+      padding: 0 20px
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      padding-bottom: 20px
+    }
+
+    nav a:last-child {
+      color: var(--mut)
+    }
+
+    header {
+      padding: 80px 0 70px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0, #ff5a3626, transparent 65%)
+    }
+
+    .tag {
+      color: var(--ac);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      font-size: 13px
+    }
+
+    h1 {
+      font-size: clamp(40px, 8vw, 82px);
+      line-height: 1.05;
+      margin: 16px 0
+    }
+
+    h1 em {
+      color: var(--ac);
+      font-style: normal
+    }
+
+    header p {
+      color: var(--mut);
+      max-width: 540px;
+      margin: 0 auto 30px
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 40px;
+      border: 1px solid #ffffff33;
+      margin: 5px;
+      font-weight: 600
+    }
+
+    .btn.main {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #111
+    }
+
+    section {
+      padding-top: 56px;
+      padding-bottom: 20px
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 6px
+    }
+
+    .sub {
+      color: var(--mut);
+      margin-bottom: 28px
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+      align-items: start
+    }
+
+    .vert {
+      grid-template-columns: repeat(3, 1fr)
+    }
+
+    .hori {
+      grid-template-columns: repeat(2, 1fr)
+    }
+
+    .card {
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0
+    }
+
+    .thumb {
+      display: block;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card)
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: .35s
+    }
+
+    .card:hover img,
+    .card:focus-visible img {
+      transform: scale(1.04);
+      filter: brightness(.7)
+    }
+
+    .thumb i {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #000a
+    }
+
+    .thumb i:after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 14px;
+      border: 9px solid transparent;
+      border-left: 14px solid #fff;
+      border-right: 0
+    }
+
+    .card b {
+      display: block;
+      margin-top: 10px
+    }
+
+    .card small {
+      color: var(--mut)
+    }
+
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px
+    }
+
+    .box {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 14px;
+      border-top: 2px solid var(--ac)
+    }
+
+    .box p {
+      color: var(--mut);
+      font-size: 15px
+    }
+
+    .contact {
+      text-align: center;
+      padding-top: 80px;
+      padding-bottom: 50px
+    }
+
+    footer {
+      text-align: center;
+      color: var(--mut);
+      font-size: 13px;
+      padding: 26px;
+      border-top: 1px solid #ffffff14
+    }
+
+    dialog {
+      margin: auto;
+      background: var(--card);
+      color: var(--txt);
+      border: 0;
+      border-radius: 14px;
+      padding: 14px;
+      max-width: 94vw
+    }
+
+    dialog::backdrop {
+      background: #000d
+    }
+
+    dialog video {
+      display: block;
+      max-width: 88vw;
+      max-height: 78vh;
+      margin-top: 10px
+    }
+
+    .top {
+      display: flex;
+      gap: 30px;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .top button {
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer
+    }
+
+    #msg {
+      padding: 30px 10px;
+      color: var(--mut)
+    }
+
+    @media(max-width:720px) {
+      .vert {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .hori,
+      .boxes {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="wrap"><strong>@jv.dorian</strong><a href="#contato">Contato</a></nav>
+  <header>
+    <div class="wrap">
+      <div class="tag">Storymaker · Criação de conteúdo</div>
+      <h1>Seu momento,<br>contado <em>na hora.</em></h1>
+      <p>Captação e edição em tempo real para eventos, marcas e negócios. Conteúdo pronto para postar enquanto tudo
+        ainda está acontecendo.</p>
+      <a class="btn main" href="#trabalhos">Ver trabalhos</a><a class="btn" href="https://wa.me/5531982187501"
+        target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </header>
+  <main>
+    <section class="wrap" id="trabalhos">
+      <h2>Vídeos verticais</h2>
+      <p class="sub">Formato para Stories, Reels e TikTok.</p>
+      <div class="grid vert">
+        <button class="card" data-video="https://drive.google.com/uc?export=download&id=1ZgXzCJ_ALp0LP0VJTSndeJ-e8zvL6h16" data-title="Festival Jabuti">
+          <span class="thumb" style="aspect-ratio:355/628"><img src="capas/video1.PNG"
+              alt="Capa do vídeo Festival Jabuti"><i></i></span>
+          <b>Festival Jabuti</b><small>Evento · Cultura</small>
+        </button>
+        <button class="card" data-video="https://drive.google.com/uc?export=download&id=1VONh-yqsU_rL8M2X3bVUKckep85PfeOq" data-title="Estádio à Noite">
+          <span class="thumb" style="aspect-ratio:349/614"><img src="capas/video4.PNG"
+              alt="Capa do vídeo Estádio à Noite"><i></i></span>
+          <b>Estádio à Noite</b><small>Evento</small>
+        </button>
+        <button class="card" data-video="https://drive.google.com/uc?export=download&id=10Iy2zoom39366weie0Ayj8CQzyn_ptMf" data-title="Noite Iluminada">
+          <span class="thumb" style="aspect-ratio:346/616"><img src="capas/video5.jpg"
+              alt="Capa do vídeo Noite Iluminada"><i></i></span>
+          <b>Noite Iluminada</b><small>Arquitetura · Noturno</small>
+        </button>
+      </div>
+    </section>
+    <section class="wrap">
+      <h2>Vídeos horizontais</h2>
+      <p class="sub">Formato para YouTube, sites e telões.</p>
+      <div class="grid hori">
+        <button class="card" data-video="https://drive.google.com/uc?export=download&id=1jyfsIWYY9IHoG6vy_H4qWSuIro6wm06m" data-title="Belo Horizonte">
+          <span class="thumb" style="aspect-ratio:1088/615"><img src="capas/video6.jpg"
+              alt="Capa do vídeo Belo Horizonte"><i></i></span>
+          <b>Belo Horizonte</b><small>Lifestyle · Cidade</small>
+        </button>
+        <button class="card" data-video="https://drive.google.com/uc?export=download&id=1U7tIG0V5u5cki5kMcSK_c04W0K8j3--b" data-title="Arena N1">
+          <span class="thumb" style="aspect-ratio:1125/636"><img src="capas/video2.jpg"
+              alt="Capa do vídeo Arena N1"><i></i></span>
+          <b>Arena N1</b><small>Abertura · Evento</small>
+        </button>
+        <button class="card" data-video="https://drive.google.com/uc?export=download&id=1YyhZ6lKruuX71n2EOD9_G9F1O6I__7fC" data-title="Tour de Imóvel">
+          <span class="thumb" style="aspect-ratio:1084/611"><img src="capas/video3.PNG"
+              alt="Capa do vídeo Tour de Imóvel"><i></i></span>
+          <b>Tour de Imóvel</b><small>Mercado imobiliário</small>
+        </button>
+        <button class="card" data-video="https://drive.google.com/uc?export=download&id=1icPCPk865GYP5_VhwlBRNUxDZAhwcoaH" data-title="Ruas de BH">
+          <span class="thumb" style="aspect-ratio:1088/611"><img src="capas/video7.PNG"
+              alt="Capa do vídeo Ruas de BH"><i></i></span>
+          <b>Ruas de BH</b><small>Cidade</small>
+        </button>
+      </div>
+    </section>
+    <section class="wrap">
+      <h2>O que entregamos</h2>
+      <div class="boxes">
+        <div class="box">
+          <h3>Cobertura de eventos</h3>
+          <p>Os bastidores e os melhores momentos registrados para as redes sociais.</p>
+        </div>
+        <div class="box">
+          <h3>Edição em tempo real</h3>
+          <p>Vídeos editados durante a ação, para publicar com agilidade.</p>
+        </div>
+        <div class="box">
+          <h3>Conteúdo para negócios</h3>
+          <p>Vídeos para apresentar marcas, lugares, produtos e imóveis.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap">
+      <h2>Como trabalhamos</h2>
+      <div class="boxes">
+        <div class="box">
+          <h3>Dois produtores</h3>
+          <p>Uma dupla dedicada à produção do seu conteúdo.</p>
+        </div>
+        <div class="box">
+          <h3>Imagem estável</h3>
+          <p>Uso de gimbal para movimentos mais suaves.</p>
+        </div>
+        <div class="box">
+          <h3>Iluminação de apoio</h3>
+          <p>Bastão inflável de LED para ambientes com pouca luz.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap contact" id="contato">
+      <h2>Vamos registrar o seu próximo momento?</h2>
+      <p class="sub">Peça um orçamento.</p>
+      <a class="btn main" href="https://wa.me/5531982187501" target="_blank" rel="noopener">WhatsApp (31) 98218-7501</a>
+      <a class="btn" href="https://instagram.com/jv.dorian" target="_blank" rel="noopener">Instagram @jv.dorian</a>
+      <a class="btn" href="mailto:joaovitorson4@gmail.com">joaovitorson4@gmail.com</a>
+    </section>
+  </main>
+  <footer>@jv.dorian · Storymaker</footer>
+  <dialog id="d">
+    <div class="top"><strong id="t"></strong><button id="x" aria-label="Fechar">×</button></div><video id="v" controls
+      playsinline></video>
+    <p id="msg" hidden>Vídeo em breve.</p>
+  </dialog>
+  <script>
+    const d = document.getElementById('d'), v = document.getElementById('v'), msg = document.getElementById('msg');
+    document.querySelectorAll('.card').forEach(c => c.onclick = () => { document.getElementById('t').textContent = c.dataset.title; v.hidden = false; msg.hidden = true; v.src = c.dataset.video; d.showModal(); v.play().catch(() => { }) });
+    v.onerror = () => { if (v.getAttribute('src')) { v.hidden = true; msg.hidden = false } };
+    document.getElementById('x').onclick = () => d.close();
+    d.onclick = e => { if (e.target === d) d.close() };
+    d.onclose = () => { v.pause(); v.removeAttribute('src'); v.load() };
+  </script>
+</body>
+
+</html>
